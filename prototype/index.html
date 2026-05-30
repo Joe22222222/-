@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>一号仓 - 云端资料库原型</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen">
+      <div class="auth-visual">
+        <div class="brand">
+          <div class="brand-mark">J</div>
+          <div>
+            <strong>一号仓</strong>
+            <span>云端资料库</span>
+          </div>
+        </div>
+        <h1>登录后管理你的云端资料库</h1>
+        <p>资料保存在云端，多端同步。登录账号后即可上传本地文件、在线预览、搜索和分享。</p>
+        <div class="auth-points">
+          <span>云端保险库</span>
+          <span>即点即看</span>
+          <span>账号安全保护</span>
+        </div>
+        <div class="auth-showcase">
+          <div class="mini-window">
+            <div class="mini-bar"></div>
+            <div class="mini-grid">
+              <i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="mini-note">
+            <strong>96%</strong>
+            <span>资料可在线预览</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="auth-card" id="authForm">
+        <div class="auth-tabs" role="tablist" aria-label="账号操作">
+          <button class="active" type="button" data-mode="login">登录</button>
+          <button type="button" data-mode="register">注册账号</button>
+        </div>
+
+        <div class="auth-heading">
+          <h2 id="authTitle">欢迎回来</h2>
+          <span id="authHint">请输入账号和密码进入资料库</span>
+        </div>
+
+        <label class="field">
+          <span>账号</span>
+          <input id="accountInput" type="text" autocomplete="username" placeholder="手机号或邮箱" required>
+        </label>
+
+        <label class="field">
+          <span>密码</span>
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="请输入密码" minlength="6" required>
+        </label>
+
+        <label class="field register-only" id="confirmField">
+          <span>确认密码</span>
+          <input id="confirmInput" type="password" autocomplete="new-password" placeholder="再次输入密码" minlength="6">
+        </label>
+
+        <button class="auth-submit" type="submit" id="authSubmit">登录</button>
+        <p class="auth-message" id="authMessage">演示账号：任意手机号或邮箱，密码不少于 6 位。</p>
+      </form>
+    </section>
+
+    <div class="app-shell is-locked" id="appShell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">J</div>
+          <div>
+            <strong>一号仓</strong>
+            <span>云端资料工作台</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="active"><span>资料库</span><em>1,284</em></button>
+          <button><span>最近打开</span><em>42</em></button>
+          <button><span>收藏</span><em>86</em></button>
+          <button><span>网页收集</span><em>219</em></button>
+          <button><span>共享空间</span><em>7</em></button>
+          <button><span>回收站</span><em>12</em></button>
+        </nav>
+
+        <div class="storage">
+          <div>
+            <span>云端空间</span>
+            <strong>42.8 吉字节 / 200 吉字节</strong>
+          </div>
+          <div class="meter"><i></i></div>
+          <small>本地缓存 318 兆字节，可自动清理</small>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="search">
+            <span>搜索</span>
+            <input value="竞品分析 语音转写" aria-label="搜索资料">
+          </div>
+          <div class="actions">
+            <button>收藏网页</button>
+            <label class="upload-button primary" for="fileUpload">上传资料</label>
+            <input id="fileUpload" class="file-input" type="file" multiple>
+            <button id="logoutButton" type="button">退出登录</button>
+          </div>
+        </header>
+
+        <section class="summary-band">
+          <div>
+            <span>资料总数</span>
+            <strong>1,284</strong>
+          </div>
+          <div>
+            <span>可在线预览</span>
+            <strong>96%</strong>
+          </div>
+          <div>
+            <span>今日新增</span>
+            <strong>18</strong>
+          </div>
+          <div>
+            <span>处理中</span>
+            <strong>7</strong>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="library">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">工作空间</span>
+                <h1>项目资料</h1>
+              </div>
+              <div class="filters">
+                <button class="active">全部</button>
+                <button>文档</button>
+                <button>办公文件</button>
+                <button>图片</button>
+                <button>网页</button>
+              </div>
+            </div>
+
+            <div class="folder-row">
+              <article>
+                <i></i>
+                <span>市场研究</span>
+                <strong>168 个文件</strong>
+              </article>
+              <article>
+                <i></i>
+                <span>论文资料</span>
+                <strong>94 个文件</strong>
+              </article>
+              <article>
+                <i></i>
+                <span>客户项目</span>
+                <strong>312 个文件</strong>
+              </article>
+            </div>
+
+            <section class="upload-panel" id="uploadPanel">
+              <div class="upload-copy">
+                <strong>登记本地文件，源文件保留原路径</strong>
+                <span>拖拽文件到这里，或点击右上角“上传资料”。一号仓不会在本机额外复制文件，源文件仍保留在原来的文件夹；其他设备需要时，可在软件中下载保存。</span>
+              </div>
+              <label class="drop-zone" for="fileUpload">
+                <span>选择本地文件</span>
+                <small>支持文档、演示文稿、表格、图片、音视频等资料</small>
+              </label>
+              <div class="upload-rules">
+                <span>源文件不移动</span>
+                <span>不新增本地副本</span>
+                <span>其他端可下载保存</span>
+              </div>
+              <div class="upload-queue" id="uploadQueue" aria-live="polite"></div>
+            </section>
+
+            <div class="file-list" id="fileList">
+              <div class="file-item selected">
+                <div class="file-icon pdf">文档</div>
+                <div>
+                  <strong>2026 语音转写产品竞品分析</strong>
+                  <span>文档 · 18.4 兆字节 · 源文件保留原路径 · 可下载到其他端</span>
+                </div>
+                <em>下载</em>
+              </div>
+              <div class="file-item">
+                <div class="file-icon ppt">演示</div>
+                <div>
+                  <strong>客户调研访谈整理</strong>
+                  <span>演示文稿 · 32.1 兆字节 · 源文件保留原路径 · 正在生成预览</span>
+                </div>
+                <em>下载</em>
+              </div>
+              <div class="file-item">
+                <div class="file-icon web">网页</div>
+                <div>
+                  <strong>智能笔记类产品定价页面</strong>
+                  <span>网页收藏 · 已保存正文和来源</span>
+                </div>
+                <em>今天</em>
+              </div>
+              <div class="file-item">
+                <div class="file-icon img">图片</div>
+                <div>
+                  <strong>白板草图 05-30</strong>
+                  <span>图片 · 文字识别后可搜索</span>
+                </div>
+                <em>昨天</em>
+              </div>
+            </div>
+          </div>
+
+          <aside class="preview-pane">
+            <div class="preview-toolbar">
+              <div>
+                <span class="eyebrow">实时阅读器</span>
+                <strong>在线预览</strong>
+              </div>
+              <div>
+                <button>批注</button>
+                <button>分享</button>
+              </div>
+            </div>
+            <div class="document-preview" id="documentPreview">
+              <div class="doc-page">
+                <div class="doc-title"></div>
+                <div class="doc-line wide"></div>
+                <div class="doc-line"></div>
+                <div class="chart">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="doc-line wide"></div>
+                <div class="doc-line short"></div>
+              </div>
+            </div>
+
+            <div class="inspector">
+              <h2>2026 语音转写产品竞品分析</h2>
+              <p>摘要：对 8 款语音转写产品进行了价格、准确率、协作能力和多端体验对比。重点机会在于团队资料沉淀和可搜索转写库。</p>
+              <div class="tag-row">
+                <span>竞品分析</span>
+                <span>语音转写</span>
+                <span>2026</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+    <script>
+      const fileInput = document.querySelector("#fileUpload");
+      const uploadPanel = document.querySelector("#uploadPanel");
+      const uploadQueue = document.querySelector("#uploadQueue");
+      const fileList = document.querySelector("#fileList");
+      const documentPreview = document.querySelector("#documentPreview");
+      const inspectorTitle = document.querySelector(".inspector h2");
+      const inspectorSummary = document.querySelector(".inspector p");
+      const authScreen = document.querySelector("#authScreen");
+      const appShell = document.querySelector("#appShell");
+      const authForm = document.querySelector("#authForm");
+      const authTabs = document.querySelectorAll(".auth-tabs button");
+      const authTitle = document.querySelector("#authTitle");
+      const authHint = document.querySelector("#authHint");
+      const authSubmit = document.querySelector("#authSubmit");
+      const authMessage = document.querySelector("#authMessage");
+      const accountInput = document.querySelector("#accountInput");
+      const passwordInput = document.querySelector("#passwordInput");
+      const confirmInput = document.querySelector("#confirmInput");
+      const confirmField = document.querySelector("#confirmField");
+      const logoutButton = document.querySelector("#logoutButton");
+      let authMode = "login";
+
+      const typeMap = [
+        ["pdf", "pdf", "文档"],
+        ["presentation", "ppt", "演示"],
+        ["powerpoint", "ppt", "演示"],
+        ["word", "doc", "文档"],
+        ["spreadsheet", "xls", "表格"],
+        ["excel", "xls", "表格"],
+        ["image", "img", "图片"],
+        ["video", "vid", "视频"],
+        ["audio", "aud", "音频"]
+      ];
+
+      function formatSize(bytes) {
+        if (bytes < 1024 * 1024) {
+          return `${Math.max(1, Math.round(bytes / 1024))} 千字节`;
+        }
+        return `${(bytes / 1024 / 1024).toFixed(1)} 兆字节`;
+      }
+
+      function escapeHtml(value) {
+        return value.replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          "\"": "&quot;",
+          "'": "&#039;"
+        })[char]);
+      }
+
+      function getFileType(file) {
+        const source = `${file.type} ${file.name}`.toLowerCase();
+        const match = typeMap.find(([key]) => source.includes(key));
+        return match || ["file", "file", "文件"];
+      }
+
+      function selectFileItem(item) {
+        document.querySelectorAll(".file-item").forEach((fileItem) => {
+          fileItem.classList.remove("selected");
+        });
+        item.classList.add("selected");
+      }
+
+      function renderPreview(file, url, label, fileItem) {
+        selectFileItem(fileItem);
+        const safeName = escapeHtml(file.name);
+        const size = formatSize(file.size);
+        const type = file.type;
+        let previewMarkup = "";
+
+        if (type.startsWith("image/")) {
+          previewMarkup = `<img class="live-preview-media" src="${url}" alt="${safeName}">`;
+        } else if (type === "application/pdf") {
+          previewMarkup = `<iframe class="live-preview-frame" src="${url}" title="${safeName}"></iframe>`;
+        } else if (type.startsWith("video/")) {
+          previewMarkup = `<video class="live-preview-media" src="${url}" controls></video>`;
+        } else if (type.startsWith("audio/")) {
+          previewMarkup = `<div class="audio-preview"><strong>${safeName}</strong><audio src="${url}" controls></audio></div>`;
+        } else if (type.startsWith("text/")) {
+          previewMarkup = `<iframe class="live-preview-frame" src="${url}" title="${safeName}"></iframe>`;
+        } else {
+          previewMarkup = `
+            <div class="preview-empty">
+              <strong>${label}需要生成在线预览</strong>
+              <span>源文件仍保留在原路径。真实产品会在云端转码后预览办公文件、表格和演示文稿。</span>
+            </div>
+          `;
+        }
+
+        documentPreview.innerHTML = previewMarkup;
+        inspectorTitle.textContent = file.name;
+        inspectorSummary.textContent = `${label} · ${size}。源文件保留原路径，不新增本地副本；当前设备可直接预览支持的格式，其他设备可在软件中下载保存。`;
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        authTabs.forEach((button) => {
+          button.classList.toggle("active", button.dataset.mode === mode);
+        });
+        const isRegister = mode === "register";
+        confirmField.classList.toggle("show", isRegister);
+        confirmInput.required = isRegister;
+        authTitle.textContent = isRegister ? "创建账号" : "欢迎回来";
+        authHint.textContent = isRegister ? "注册后即可拥有自己的云端资料空间" : "请输入账号和密码进入资料库";
+        authSubmit.textContent = isRegister ? "注册并进入" : "登录";
+        authMessage.textContent = isRegister ? "密码至少 6 位，注册后资料将绑定到你的账号。" : "演示账号：任意手机号或邮箱，密码不少于 6 位。";
+      }
+
+      function enterApp(account) {
+        authScreen.classList.add("is-hidden");
+        appShell.classList.remove("is-locked");
+        authMessage.textContent = `${account} 已登录`;
+      }
+
+      function addFiles(files) {
+        [...files].forEach((file) => {
+          const [, iconClass, label] = getFileType(file);
+          const safeName = escapeHtml(file.name);
+          const objectUrl = URL.createObjectURL(file);
+          const queueItem = document.createElement("div");
+          queueItem.className = "queue-item";
+          queueItem.innerHTML = `
+            <div>
+              <strong>${safeName}</strong>
+              <span>${formatSize(file.size)} · 源文件保留原路径 · 不新增本地副本</span>
+            </div>
+            <em>已登记</em>
+          `;
+          uploadQueue.prepend(queueItem);
+
+          const fileItem = document.createElement("div");
+          fileItem.className = "file-item uploaded";
+          fileItem.tabIndex = 0;
+          fileItem.innerHTML = `
+            <div class="file-icon ${iconClass}">${label}</div>
+            <div>
+              <strong>${safeName}</strong>
+              <span>${label} · ${formatSize(file.size)} · 点选即可预览 · 可下载到其他端</span>
+            </div>
+            <em>下载</em>
+          `;
+          fileItem.addEventListener("click", () => renderPreview(file, objectUrl, label, fileItem));
+          fileItem.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              renderPreview(file, objectUrl, label, fileItem);
+            }
+          });
+          fileList.prepend(fileItem);
+          renderPreview(file, objectUrl, label, fileItem);
+        });
+      }
+
+      fileInput.addEventListener("change", (event) => {
+        addFiles(event.target.files);
+        fileInput.value = "";
+      });
+
+      authTabs.forEach((button) => {
+        button.addEventListener("click", () => setAuthMode(button.dataset.mode));
+      });
+
+      authForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const account = accountInput.value.trim();
+        const password = passwordInput.value;
+        const confirm = confirmInput.value;
+
+        if (!account || password.length < 6) {
+          authMessage.textContent = "请输入账号，并使用不少于 6 位的密码。";
+          return;
+        }
+
+        if (authMode === "register" && password !== confirm) {
+          authMessage.textContent = "两次输入的密码不一致。";
+          return;
+        }
+
+        enterApp(account);
+      });
+
+      logoutButton.addEventListener("click", () => {
+        appShell.classList.add("is-locked");
+        authScreen.classList.remove("is-hidden");
+        passwordInput.value = "";
+        confirmInput.value = "";
+        setAuthMode("login");
+      });
+
+      ["dragenter", "dragover"].forEach((eventName) => {
+        uploadPanel.addEventListener(eventName, (event) => {
+          event.preventDefault();
+          uploadPanel.classList.add("dragging");
+        });
+      });
+
+      ["dragleave", "drop"].forEach((eventName) => {
+        uploadPanel.addEventListener(eventName, (event) => {
+          event.preventDefault();
+          uploadPanel.classList.remove("dragging");
+        });
+      });
+
+      uploadPanel.addEventListener("drop", (event) => {
+        addFiles(event.dataTransfer.files);
+      });
+    </script>
+  </body>
+</html>
