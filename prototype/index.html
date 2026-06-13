@@ -55,16 +55,17 @@
 
         <label class="field">
           <span>密码</span>
-          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="请输入密码" minlength="6" required>
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="请输入密码" required>
         </label>
 
         <label class="field register-only" id="confirmField">
           <span>确认密码</span>
-          <input id="confirmInput" type="password" autocomplete="new-password" placeholder="再次输入密码" minlength="6">
+          <input id="confirmInput" type="password" autocomplete="new-password" placeholder="再次输入密码">
         </label>
 
         <button class="auth-submit" type="submit" id="authSubmit">登录</button>
-        <p class="auth-message" id="authMessage">演示账号：任意手机号或邮箱，密码不少于 6 位。</p>
+        <button class="quick-enter" type="button" id="quickEnter">直接进入一号仓</button>
+        <p class="auth-message" id="authMessage">演示账号：任意手机号或邮箱，输入密码即可进入。</p>
       </form>
     </section>
 
@@ -275,6 +276,7 @@
       const confirmInput = document.querySelector("#confirmInput");
       const confirmField = document.querySelector("#confirmField");
       const logoutButton = document.querySelector("#logoutButton");
+      const quickEnter = document.querySelector("#quickEnter");
       let authMode = "login";
 
       const typeMap = [
@@ -361,7 +363,7 @@
         authTitle.textContent = isRegister ? "创建账号" : "欢迎回来";
         authHint.textContent = isRegister ? "注册后即可拥有自己的云端资料空间" : "请输入账号和密码进入资料库";
         authSubmit.textContent = isRegister ? "注册并进入" : "登录";
-        authMessage.textContent = isRegister ? "密码至少 6 位，注册后资料将绑定到你的账号。" : "演示账号：任意手机号或邮箱，密码不少于 6 位。";
+        authMessage.textContent = isRegister ? "注册后即可进入一号仓演示空间。" : "演示账号：任意手机号或邮箱，输入密码即可进入。";
       }
 
       function enterApp(account) {
@@ -424,8 +426,8 @@
         const password = passwordInput.value;
         const confirm = confirmInput.value;
 
-        if (!account || password.length < 6) {
-          authMessage.textContent = "请输入账号，并使用不少于 6 位的密码。";
+        if (!account || !password) {
+          authMessage.textContent = "请输入账号和密码，或点击“直接进入一号仓”。";
           return;
         }
 
@@ -435,6 +437,12 @@
         }
 
         enterApp(account);
+      });
+
+      quickEnter.addEventListener("click", () => {
+        accountInput.value = accountInput.value.trim() || "手机用户";
+        passwordInput.value = passwordInput.value || "1";
+        enterApp(accountInput.value);
       });
 
       logoutButton.addEventListener("click", () => {
